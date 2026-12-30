@@ -6,7 +6,7 @@
   <meta name="description" content="Andrew Chen's personal website.">
   <title>Andrew Chen</title>
   <link rel="stylesheet" href="styles/main.css?v=2">
-  <link rel="stylesheet" href="styles/home.css?v=8">
+  <link rel="stylesheet" href="styles/home.css?v=9">
   <link rel="stylesheet" href="styles/entries.css">
   <script src="scripts/panels.js" defer></script>
   <script src="scripts/artwork.js?v=7" defer></script>
@@ -48,57 +48,53 @@
 
     <section id="about" class="entry-list" aria-label="About Andrew Chen">
       <div class="entry">
-        <button class="preview" type="button" popovertarget="axioms">
-          <span>Personal axioms</span>
-          <span class="excerpt">Success &gt; failure &gt; mediocrity.</span>
+        <button class="preview title-only" type="button" popovertarget="projects">
+          <span>Projects and Writing</span>
         </button>
-        <section class="panel" id="axioms" popover role="dialog" aria-labelledby="axioms-title">
+        <section class="panel" id="projects" popover role="dialog" aria-label="Projects and Writing">
+          <button class="close" type="button" popovertarget="projects" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+        </section>
+      </div>
+
+      <div class="entry">
+        <button class="preview experience" type="button" popovertarget="marshall-wace">
+          <span>Marshall Wace</span>
+          <span class="excerpt">L/S Investing</span>
+          <span class="excerpt"><time datetime="2026-06">06/26</time> - <time datetime="2026-08">08/26</time></span>
+        </button>
+        <section class="panel" id="marshall-wace" popover role="dialog" aria-label="Marshall Wace">
+          <button class="close" type="button" popovertarget="marshall-wace" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+        </section>
+      </div>
+
+      <div class="entry">
+        <button class="preview experience" type="button" popovertarget="cornell">
+          <span>Cornell</span>
+          <span class="excerpt">Computer Science and Finance</span>
+          <span class="excerpt"><time datetime="2026-05">05/26</time></span>
+        </button>
+        <section class="panel" id="cornell" popover role="dialog" aria-label="Cornell">
+          <button class="close" type="button" popovertarget="cornell" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+        </section>
+      </div>
+
+      <div class="entry">
+        <button class="preview experience" type="button" popovertarget="dodge-cox">
+          <span>Dodge &amp; Cox</span>
+          <span class="excerpt">Long-Only Investing</span>
+          <span class="excerpt"><time datetime="2025-06">06/25</time> - <time datetime="2025-08">08/25</time></span>
+        </button>
+        <section class="panel" id="dodge-cox" popover role="dialog" aria-label="Dodge &amp; Cox">
+          <button class="close" type="button" popovertarget="dodge-cox" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+        </section>
+      </div>
+
+      <div class="entry">
+        <button class="preview title-only" type="button" popovertarget="axioms">
+          <span>Personal Axioms</span>
+        </button>
+        <section class="panel" id="axioms" popover role="dialog" aria-label="Personal Axioms">
           <button class="close" type="button" popovertarget="axioms" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
-          <h2 id="axioms-title">Personal axioms</h2>
-          <p>Success &gt; failure &gt; mediocrity.</p>
-          <p>We tend to undervalue the (1) power of slope &amp; compounding and (2) magnitude of tail outcomes.</p>
-          <p>I am <u>privileged</u> to be alive, therefore I have a <u>responsibility</u> to be great and achieve my fullest potential.</p>
-          <p>Many people have helped me — strangers, family, friends, etc. If I can be of help, please reach out.</p>
-        </section>
-      </div>
-
-      <div class="entry">
-        <button class="preview" type="button" popovertarget="building">
-          <span>Currently building</span>
-          <span class="excerpt">Pulse</span>
-        </button>
-        <section class="panel" id="building" popover role="dialog" aria-labelledby="building-title">
-          <button class="close" type="button" popovertarget="building" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
-          <h2 id="building-title">Currently building</h2>
-          <p><a href="https://pulseio.co">Pulse</a> — translating data into ubiquitous alpha</p>
-          <p>Semiconductors, robotics, AI</p>
-        </section>
-      </div>
-
-      <div class="entry">
-        <button class="preview" type="button" popovertarget="reading">
-          <span>Learning &amp; reading</span>
-          <span class="excerpt"><i>The Brothers Karamazov</i></span>
-        </button>
-        <section class="panel" id="reading" popover role="dialog" aria-labelledby="reading-title">
-          <button class="close" type="button" popovertarget="reading" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
-          <h2 id="reading-title">Learning &amp; reading</h2>
-          <p><i>The Brothers Karamazov</i> by Fyodor Dostoevsky</p>
-          <p><a href="bookshelf.html">Browse my bookshelf</a></p>
-        </section>
-      </div>
-
-      <div class="entry">
-        <button class="preview" type="button" popovertarget="blank-1" aria-label="Open blank entry 1"></button>
-        <section class="panel" id="blank-1" popover role="dialog" aria-label="Blank entry 1">
-          <button class="close" type="button" popovertarget="blank-1" popovertargetaction="hide" aria-label="Close blank entry 1" autofocus>×</button>
-        </section>
-      </div>
-
-      <div class="entry">
-        <button class="preview" type="button" popovertarget="blank-2" aria-label="Open blank entry 2"></button>
-        <section class="panel" id="blank-2" popover role="dialog" aria-label="Blank entry 2">
-          <button class="close" type="button" popovertarget="blank-2" popovertargetaction="hide" aria-label="Close blank entry 2" autofocus>×</button>
         </section>
       </div>
     </section>
