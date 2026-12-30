@@ -5,41 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An interactive bookshelf of Andrew Chen's books.">
   <title>Bookshelf | Andrew Chen</title>
-  <link rel="stylesheet" href="styles/main.css">
-  <link rel="stylesheet" href="styles/bookshelf.css">
-  <script src="scripts/shelf.js" defer></script>
+  <link rel="stylesheet" href="styles/main.css?v=2">
+  <link rel="stylesheet" href="styles/bookshelf.css?v=2">
+  <script src="scripts/shelf.js?v=2" defer></script>
 </head>
 <body>
-  <header class="site-header">
+  <header class="page-column site-header">
+    <a class="site-name" href="index.html">Andrew Chen</a>
     <nav aria-label="Main navigation">
       <a href="index.html">home</a>
-      <a href="about.html">about me</a>
-      <a href="blog.html">blog</a>
       <a href="bookshelf.html" aria-current="page">bookshelf</a>
     </nav>
   </header>
-  <main class="reading-page bookshelf-page">
-    <a class="home-link" href="index.html">Andrew Chen</a>
-    <h1>Bookshelf</h1>
+  <main class="page-column bookshelf-page">
+    <h1 class="visually-hidden">Bookshelf</h1>
     <div class="shelf-viewport">
       <div class="live-shelf" role="group" aria-label="Books">
-        <button class="shelf-book is-selected" type="button" aria-pressed="true" aria-label="Siddhartha by Hermann Hesse" data-title="Siddhartha" data-author="Hermann Hesse" data-book="siddhartha" style="--spine-color: #253280; --spine-ink: #fff; --book-height: 254px; --cover-width: 154px; --spine-width: 48px">
+        <button class="shelf-book is-selected" type="button" aria-pressed="true" aria-label="Siddhartha by Hermann Hesse" data-title="Siddhartha" data-author="Hermann Hesse" data-book="siddhartha" style="--spine-color: #253280; --spine-ink: #fff; --book-height: 254; --cover-width: 154">
           <span class="book-spine" aria-hidden="true"><span>Siddhartha</span><small>Hermann Hesse</small></span>
           <img class="book-cover" src="assets/books/siddhartha.jpg" width="154" height="254" alt="" aria-hidden="true">
         </button>
-        <button class="shelf-book" type="button" aria-pressed="false" aria-label="Hadji Murad by Leo Tolstoy" data-title="Hadji Murad" data-author="Leo Tolstoy" data-book="hadji-murad" style="--spine-color: #796644; --spine-ink: #fff; --book-height: 248px; --cover-width: 161px; --spine-width: 48px">
+        <button class="shelf-book" type="button" aria-pressed="false" aria-label="Hadji Murad by Leo Tolstoy" data-title="Hadji Murad" data-author="Leo Tolstoy" data-book="hadji-murad" style="--spine-color: #796644; --spine-ink: #fff; --book-height: 248; --cover-width: 161">
           <span class="book-spine" aria-hidden="true"><span>Hadji Murad</span><small>Leo Tolstoy</small></span>
           <img class="book-cover" src="assets/books/hadji-murad.jpg" width="161" height="248" alt="" aria-hidden="true">
         </button>
-        <button class="shelf-book" type="button" aria-pressed="false" aria-label="Zhou Enlai: A Life by Chen Jian" data-title="Zhou Enlai: A Life" data-author="Chen Jian" data-book="zhou-enlai" style="--spine-color: #d2c6ae; --spine-ink: #29241e; --book-height: 272px; --cover-width: 180px; --spine-width: 58px">
+        <button class="shelf-book" type="button" aria-pressed="false" aria-label="Zhou Enlai: A Life by Chen Jian" data-title="Zhou Enlai: A Life" data-author="Chen Jian" data-book="zhou-enlai" style="--spine-color: #d2c6ae; --spine-ink: #29241e; --book-height: 272; --cover-width: 180; --spine-width: 58">
           <span class="book-spine" aria-hidden="true"><span>Zhou Enlai: A Life</span><small>Chen Jian</small></span>
           <img class="book-cover" src="assets/books/zhou-enlai.jpg" width="180" height="272" alt="" aria-hidden="true">
         </button>
-        <button class="shelf-book" type="button" aria-pressed="false" aria-label="A Sorrow Beyond Dreams by Peter Handke" data-title="A Sorrow Beyond Dreams" data-author="Peter Handke" data-book="a-sorrow-beyond-dreams" style="--spine-color: #283e43; --spine-ink: #fff; --book-height: 244px; --cover-width: 144px; --spine-width: 48px">
+        <button class="shelf-book" type="button" aria-pressed="false" aria-label="A Sorrow Beyond Dreams by Peter Handke" data-title="A Sorrow Beyond Dreams" data-author="Peter Handke" data-book="a-sorrow-beyond-dreams" style="--spine-color: #283e43; --spine-ink: #fff; --book-height: 244; --cover-width: 144">
           <span class="book-spine" aria-hidden="true"><span>A Sorrow Beyond Dreams</span><small>Peter Handke</small></span>
           <img class="book-cover" src="assets/books/a-sorrow-beyond-dreams.jpg" width="144" height="244" alt="" aria-hidden="true">
         </button>
-        <button class="shelf-book" type="button" aria-pressed="false" aria-label="Walden by Henry David Thoreau" data-title="Walden" data-author="Henry David Thoreau" data-book="walden" style="--spine-color: #505846; --spine-ink: #fff; --book-height: 260px; --cover-width: 168px; --spine-width: 48px">
+        <button class="shelf-book" type="button" aria-pressed="false" aria-label="Walden by Henry David Thoreau" data-title="Walden" data-author="Henry David Thoreau" data-book="walden" style="--spine-color: #505846; --spine-ink: #fff; --book-height: 260; --cover-width: 168">
           <span class="book-spine" aria-hidden="true"><span>Walden</span><small>Henry David Thoreau</small></span>
           <img class="book-cover" src="assets/books/walden.jpg" width="168" height="260" alt="" aria-hidden="true">
         </button>

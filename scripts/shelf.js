@@ -40,8 +40,10 @@
   comments.textContent = commentsByBook[selected.dataset.book] || '';
 
   books.forEach((book, index) => {
-    book.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') selectBook(book);
+    // An expanding cover can move a different book under a stationary pointer.
+    // Only actual mouse movement should override a keyboard selection.
+    book.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse' && book !== selected) selectBook(book);
     });
     book.addEventListener('focus', () => selectBook(book, true));
     book.addEventListener('click', () => selectBook(book, true));

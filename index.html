@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Andrew Chen's personal website.">
   <title>Andrew Chen</title>
-  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/main.css?v=2">
+  <link rel="stylesheet" href="styles/home.css">
 </head>
-<body class="home">
-  <header class="site-header">
+<body>
+  <header class="page-column site-header">
+    <a class="site-name" href="index.html">Andrew Chen</a>
     <nav aria-label="Main navigation">
       <a href="index.html" aria-current="page">home</a>
-      <a href="about.html">about me</a>
-      <a href="blog.html">blog</a>
       <a href="bookshelf.html">bookshelf</a>
     </nav>
   </header>
-  <main class="home-main">
+  <main class="page-column">
     <h1 class="visually-hidden">Andrew Chen</h1>
     <figure class="hero-artwork">
       <img src="assets/argutinsky-halftone.jpg" width="1556" height="1011" fetchpriority="high" alt="A colored halftone treatment of Count Argutinsky and his expedition crossing the snow-covered Caucasus mountains, after Franz Roubaud.">
@@ -24,6 +24,76 @@
         <a href="https://commons.wikimedia.org/wiki/File:Franz_Roubaud._Count_Argutinsky_crossing_the_Caucasian_range._1892.jpg">Count Argutinsky crossing the Caucasian range</a><span>Franz Roubaud, 1892</span>
       </figcaption>
     </figure>
+
+    <section id="about" class="about-list" aria-label="About Andrew Chen">
+      <div class="about-entry">
+        <button class="preview" type="button" popovertarget="axioms">
+          <span>Personal axioms</span>
+          <span class="excerpt">Success &gt; failure &gt; mediocrity.</span>
+        </button>
+        <section class="panel" id="axioms" popover role="dialog" aria-labelledby="axioms-title">
+          <button class="close" type="button" popovertarget="axioms" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+          <h2 id="axioms-title">Personal axioms</h2>
+          <p>Success &gt; failure &gt; mediocrity.</p>
+          <p>We tend to undervalue the (1) power of slope &amp; compounding and (2) magnitude of tail outcomes.</p>
+          <p>I am <u>privileged</u> to be alive, therefore I have a <u>responsibility</u> to be great and achieve my fullest potential.</p>
+          <p>Many people have helped me — strangers, family, friends, etc. If I can be of help, please reach out.</p>
+        </section>
+      </div>
+
+      <div class="about-entry">
+        <button class="preview" type="button" popovertarget="building">
+          <span>Currently building</span>
+          <span class="excerpt">Pulse</span>
+        </button>
+        <section class="panel" id="building" popover role="dialog" aria-labelledby="building-title">
+          <button class="close" type="button" popovertarget="building" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+          <h2 id="building-title">Currently building</h2>
+          <p><a href="https://pulseio.co">Pulse</a> — translating data into ubiquitous alpha</p>
+          <p>Semiconductors, robotics, AI</p>
+        </section>
+      </div>
+
+      <div class="about-entry">
+        <button class="preview" type="button" popovertarget="reading">
+          <span>Learning &amp; reading</span>
+          <span class="excerpt"><i>The Brothers Karamazov</i></span>
+        </button>
+        <section class="panel" id="reading" popover role="dialog" aria-labelledby="reading-title">
+          <button class="close" type="button" popovertarget="reading" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+          <h2 id="reading-title">Learning &amp; reading</h2>
+          <p><i>The Brothers Karamazov</i> by Fyodor Dostoevsky</p>
+          <p><a href="bookshelf.html">Browse my bookshelf</a></p>
+        </section>
+      </div>
+
+      <div class="about-entry">
+        <button class="preview" type="button" popovertarget="elsewhere">
+          <span>Elsewhere</span>
+          <span class="excerpt">GitHub, Substack, Goodreads</span>
+        </button>
+        <section class="panel" id="elsewhere" popover role="dialog" aria-labelledby="elsewhere-title">
+          <button class="close" type="button" popovertarget="elsewhere" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+          <h2 id="elsewhere-title">Elsewhere</h2>
+          <p>If I can be of help, please reach out.</p>
+          <ul class="social-links">
+            <li><a href="https://github.com/xeroxandrew">GitHub</a></li>
+            <li><a href="https://substack.com/@braviary">Substack</a></li>
+            <li><a href="https://www.goodreads.com/user/show/167103746-andrew">Goodreads</a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
   </main>
+  <script>
+    // Keep keyboard focus visible when Tab moves beyond the open panel.
+    if ('hidePopover' in HTMLElement.prototype) {
+      document.addEventListener('focusin', (event) => {
+        if (!event.target.matches(':focus-visible')) return;
+        const panel = document.querySelector('.panel:popover-open');
+        if (panel && !panel.contains(event.target)) panel.hidePopover();
+      });
+    }
+  </script>
 </body>
 </html>

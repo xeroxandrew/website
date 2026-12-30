@@ -1,23 +1,93 @@
-.bookshelf-page { width: min(100% - 48px, 760px); }
-.shelf-viewport { overflow-x: auto; overscroll-behavior-x: contain; margin-top: 28px; padding: 14px 8px 20px; scrollbar-width: thin; }
-.live-shelf { display: flex; align-items: flex-end; gap: 7px; width: max-content; min-width: 100%; min-height: 286px; padding: 0 8px 0; border-bottom: 2px solid #ddd; }
-.shelf-book { position: relative; display: block; flex: 0 0 auto; width: var(--spine-width, 48px); height: var(--book-height); margin: 0; padding: 0; overflow: hidden; color: var(--spine-ink); background: var(--spine-color); border: 0; border-radius: 2px 3px 1px 1px; box-shadow: inset 2px 0 3px #ffffff30, inset -3px 0 4px #00000030, 2px 1px 3px #00000020; cursor: pointer; font: inherit; text-align: left; transition: width 360ms cubic-bezier(.22, 1, .36, 1), box-shadow 250ms ease; }
-.shelf-book.is-selected { width: var(--cover-width); box-shadow: 3px 1px 6px #00000028; }
-.shelf-book:focus-visible { outline: 2px solid #222; outline-offset: 5px; }
-.book-spine { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 7px; writing-mode: vertical-rl; white-space: nowrap; font-size: 16px; line-height: 1.1; opacity: 1; transition: opacity 120ms ease; }
-.book-spine small { font-size: 12px; }
-.book-cover { display: block; width: var(--cover-width); height: 100%; object-fit: fill; opacity: 0; transition: opacity 220ms ease; }
+.shelf-viewport {
+  container-type: inline-size;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding-block: 8px;
+}
+
+.live-shelf {
+  /* Use the shelf's physical width even for the vertically set spine text.
+     The widest selection, four spines and four gaps total 400 units. */
+  --unit: max(.72px, (100cqw - 16px) / 400);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(7 * var(--unit));
+  width: max-content;
+  min-width: 100%;
+  padding-inline: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+.shelf-book {
+  --cover-size: calc(var(--cover-width) * var(--unit));
+  position: relative;
+  display: block;
+  flex: 1 0 auto;
+  width: calc(var(--spine-width, 48) * var(--unit));
+  height: calc(var(--book-height) * var(--unit));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--spine-ink);
+  background: var(--spine-color);
+  border: 0;
+  border-radius: 2px 3px 1px 1px;
+  box-shadow: inset 2px 0 3px #ffffff30, inset -3px 0 4px #00000030, 2px 1px 3px #00000020;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: width 360ms cubic-bezier(.22, 1, .36, 1), flex-grow 360ms cubic-bezier(.22, 1, .36, 1), box-shadow 250ms ease;
+}
+
+.shelf-book.is-selected {
+  flex-grow: 0;
+  width: var(--cover-size);
+  box-shadow: 3px 1px 6px #00000028;
+}
+
+.shelf-book:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 4px;
+}
+
+.book-spine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6em;
+  padding-inline: .75em;
+  writing-mode: vertical-rl;
+  font-size: max(13px, 14 * var(--unit));
+  line-height: 1.1;
+  transition: opacity 120ms ease;
+}
+
+.book-spine span { text-wrap: balance; }
+.book-spine small { white-space: nowrap; font-size: max(11px, .75em); }
+
+.book-cover {
+  display: block;
+  width: var(--cover-size);
+  height: 100%;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
 .shelf-book.is-selected .book-cover { opacity: 1; }
 .shelf-book.is-selected .book-spine { opacity: 0; }
-.shelf-caption { margin: 26px 8px 0; min-height: 120px; }
-.shelf-caption h2 { margin-bottom: 5px; }
-.shelf-caption p { margin-bottom: 14px; color: #666; font-size: 16px; }
-.shelf-caption .book-comments { color: #222; font-size: 18px; line-height: 1.55; white-space: pre-wrap; }
+.shelf-caption { margin-top: 12px; }
+.shelf-caption h2 { margin-bottom: 3px; font-size: 20px; }
+.shelf-caption p { margin-bottom: 14px; color: #666; font-size: 14px; }
+.shelf-caption .book-comments { color: #222; font-size: 16px; white-space: pre-wrap; }
 .book-comments:empty { display: none; }
-@media (max-width: 600px) {
-  .shelf-viewport { margin-left: -12px; margin-right: -12px; }
-  .shelf-caption { margin-left: 0; }
+
+@media (max-width: 21rem) {
+  .shelf-viewport { margin-inline: -8px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .shelf-book, .book-spine, .book-cover { transition: none; }
 }
