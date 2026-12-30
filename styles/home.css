@@ -12,7 +12,7 @@
 .die {
   display: block;
   position: relative;
-  font-size: 17px;
+  font-size: 18px;
   width: 1em;
   height: 1em;
   margin: auto;
@@ -24,8 +24,7 @@
   display: grid;
   place-items: center;
   backface-visibility: hidden;
-  border: 1px solid currentColor;
-  border-radius: 2px;
+  border: .85px solid #444;
   background: #fff;
 }
 .five  { transform: translateZ(.5em); }
@@ -36,8 +35,8 @@
 .six   { transform: rotateX(-90deg) translateZ(.5em); }
 .face::before {
   content: "";
-  width: .16em;
-  height: .16em;
+  width: .19em;
+  height: .19em;
   border-radius: 50%;
   background: currentColor;
 }
