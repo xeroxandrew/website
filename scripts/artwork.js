@@ -34,8 +34,8 @@
     },
     {
       src: 'assets/never-see-me-again.jpg',
-      title: 'Never See Me Again (extended orchestral intro)',
-      credit: 'Dani The Greatest, YouTube',
+      title: 'Never See Me Again',
+      credit: 'Kanye West',
       href: 'https://www.youtube.com/watch?v=yauFhOqoXRc',
       alt: 'Two children playing on a grassy hillside below a house in a warm-toned photograph.',
       ratio: 1, // The square photograph has black bars on either side in the thumbnail.
@@ -50,25 +50,24 @@
   let face = 0;
 
   function pose(x, y, lift = 0) {
-    return `translateY(${lift}px) rotateX(-22deg) rotateY(-31deg) rotateX(${x}deg) rotateY(${y}deg)`;
+    return `translateY(${lift}px) rotateX(-18deg) rotateY(-24deg) rotateX(${x}deg) rotateY(${y}deg)`;
   }
 
   function roll() {
     const [x, y] = orientations[face];
     face = (face + 1 + Math.floor(Math.random() * 5)) % 6;
     const [nextX, nextY] = orientations[face];
-    die.getAnimations().forEach(animation => animation.cancel());
     die.style.transform = pose(nextX, nextY);
-    if (!reducedMotion.matches) {
-      const endX = nextX + 360;
-      const endY = nextY + 360;
-      die.animate([
-        { transform: pose(x, y) },
-        { transform: pose((x + endX) / 2, (y + endY) / 2, -7), offset: .4 },
-        { transform: pose(endX + 8, endY - 4), offset: .82 },
-        { transform: pose(endX, endY) }
-      ], { duration: 540, easing: 'ease-out' });
-    }
+    if (reducedMotion.matches) return;
+
+    const endX = nextX + 360;
+    const endY = nextY + 360;
+    return die.animate([
+      { transform: pose(x, y) },
+      { transform: pose((x + endX) / 2, (y + endY) / 2, -5), offset: .4 },
+      { transform: pose(endX + 5, endY - 3), offset: .85 },
+      { transform: pose(endX, endY) }
+    ], { duration: 540, easing: 'ease-out' }).finished;
   }
 
   async function prepare(item) {
@@ -98,14 +97,17 @@
   async function shuffle() {
     if (button.ariaBusy === 'true') return;
     button.ariaBusy = 'true';
-    roll();
     if (!remaining.some(item => item !== current)) remaining = gallery.slice();
     const choices = remaining.filter(item => item !== current);
     const next = choices[Math.floor(Math.random() * choices.length)];
     remaining.splice(remaining.indexOf(next), 1);
 
     try {
-      const replacement = await prepare(next);
+      // Load during the roll and reveal the new artwork only after landing.
+      const [load, landing] = await Promise.allSettled([prepare(next), roll()]);
+      if (load.status === 'rejected') throw load.reason;
+      if (landing.status === 'rejected') throw landing.reason;
+      const replacement = load.value;
       lens.hidden = true;
       if (media instanceof HTMLVideoElement) media.pause();
       media.replaceWith(replacement);
@@ -120,9 +122,9 @@
       if (next.href) caption.href = next.href;
       else caption.removeAttribute('href');
       credit.textContent = next.credit;
-    } catch {
+    } catch (error) {
       // Leave the current artwork and attribution intact on a failed load.
-      console.warn('Could not load artwork:', next.src);
+      console.warn('Could not show artwork:', next.src, error);
     } finally {
       button.ariaBusy = 'false';
     }
