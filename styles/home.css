@@ -1,5 +1,41 @@
+.home-name { display: flex; align-items: center; }
+.shuffle {
+  width: 44px;
+  height: 44px;
+  margin: -4px 0 -4px 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.shuffle svg { display: block; margin: auto; transform: rotate(-10deg); }
+.shuffle:hover { color: #656565; }
+.shuffle:focus-visible { outline-offset: -3px; }
+
 .hero-artwork { margin: 0; }
-.hero-artwork img { display: block; width: 100%; height: auto; }
+.artwork-frame {
+  position: relative;
+  aspect-ratio: 1556 / 1011;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.artwork-frame img, .artwork-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.magnifier {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(88px, 21cqw, 124px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 2px white, 0 0 0 1px #0004, 0 2px 10px #0003;
+  pointer-events: none;
+}
+.artwork-frame:has(.magnifier:not([hidden])) img { cursor: crosshair; }
 .hero-artwork figcaption {
   display: flex;
   justify-content: space-between;
