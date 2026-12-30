@@ -40,6 +40,23 @@
       alt: 'Two children playing on a grassy hillside below a house in a warm-toned photograph.',
       ratio: 1, // The square photograph has black bars on either side in the thumbnail.
       print: true
+    },
+    {
+      src: 'assets/fireworks.png',
+      title: 'Fireworks',
+      credit: 'Animal Collective',
+      href: 'https://www.youtube.com/watch?v=ztvr09J7KK4',
+      alt: 'Close-up of crushed strawberries and green leaves in dark syrup on a patterned plate.',
+      print: true
+    },
+    {
+      src: 'assets/wo-zhi-zai-hu-ni.jpg',
+      title: '我只在乎你',
+      lang: 'zh-Hant',
+      credit: 'Teresa Teng',
+      href: 'https://www.youtube.com/watch?v=Wp4-MyCPmas',
+      alt: 'Teresa Teng holding pink and yellow peacock feathers over half her face against a pink background.',
+      print: true
     }
   ];
   let current = opening;
@@ -118,6 +135,7 @@
       frame.style.setProperty('--ratio', next.ratio || ratio);
       frame.classList.toggle('print', !!next.print);
       current = next;
+      caption.lang = next.lang || document.documentElement.lang;
       caption.textContent = next.title;
       if (next.href) caption.href = next.href;
       else caption.removeAttribute('href');
