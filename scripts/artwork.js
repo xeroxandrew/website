@@ -1,7 +1,7 @@
 (() => {
   const button = document.querySelector('.shuffle');
-  const die = button.querySelector('svg');
-  const frame = document.querySelector('.artwork-frame');
+  const die = button.querySelector('.die');
+  const frame = document.querySelector('.artwork-surface');
   const lens = frame.querySelector('.magnifier');
   const caption = document.querySelector('#artwork figcaption a');
   const credit = document.querySelector('#artwork figcaption span');
@@ -13,38 +13,61 @@
     href: caption.href, credit: credit.textContent
   };
 
-  // Add finished artwork here. Each entry has the same fields as opening.
-  // For video, also set type to 'video' and optionally provide a poster.
-  const additional = [];
-
-  // While there is only one painting, explore details of its existing print.
-  function detail(origin, zoom, alt) {
-    return { ...opening, title: opening.title + ' (detail)', origin, zoom, alt };
-  }
-  const gallery = [opening, ...(additional.length ? additional : [
-    detail('2% 88%', 2.3, 'Horses and a cannon climbing through the snow in the foreground.'),
-    detail('100% 23%', 2.4, 'A lone rider looking toward the expedition winding over a snowy pass.'),
-    detail('42% 7%', 2, 'Snowy Caucasus peaks and deep blue shadows above the column of riders.')
-  ])];
+  // For a playable video, set type to 'video' and optionally provide a poster.
+  const gallery = [
+    opening,
+    {
+      src: 'assets/northern-lights.jpg',
+      title: 'Northern Lights. Study from North Norway',
+      credit: 'Anna Boberg',
+      href: 'https://commons.wikimedia.org/wiki/File:Northern_Lights,_by_Anna_Boberg.jpg',
+      alt: 'Blue and green curtains of northern lights above a snowy peak on the Norwegian coast.',
+      print: true
+    },
+    {
+      src: 'assets/tree-of-knowledge.jpg',
+      title: 'Tree of Knowledge, No. 1',
+      credit: 'Hilma af Klint, 1913',
+      href: 'https://www.guggenheim.org/audio/track/tree-of-knowledge-no-1-1913-by-hilma-af-klint',
+      alt: 'A symmetrical tree with looping branches, paired birds and a red and blue heart at its roots.',
+      print: true
+    },
+    {
+      src: 'assets/never-see-me-again.jpg',
+      title: 'Never See Me Again (extended orchestral intro)',
+      credit: 'Dani The Greatest, YouTube',
+      href: 'https://www.youtube.com/watch?v=yauFhOqoXRc',
+      alt: 'Two children playing on a grassy hillside below a house in a warm-toned photograph.',
+      ratio: 1, // The square photograph has black bars on either side in the thumbnail.
+      print: true
+    }
+  ];
   let current = opening;
   let remaining = gallery.slice(1);
-  let face = 5;
 
-  function showFace() {
-    for (const pip of die.querySelectorAll('circle')) {
-      pip.style.display = pip.dataset.faces.includes(face) ? '' : 'none';
-    }
+  // Orient each face toward the viewer, then tilt the whole cube slightly.
+  const orientations = [[0, 0], [0, -90], [0, 180], [0, 90], [-90, 0], [90, 0]];
+  let face = 0;
+
+  function pose(x, y, lift = 0) {
+    return `translateY(${lift}px) rotateX(-22deg) rotateY(-31deg) rotateX(${x}deg) rotateY(${y}deg)`;
   }
 
   function roll() {
-    face = (face + Math.floor(Math.random() * 5)) % 6 + 1;
-    showFace();
+    const [x, y] = orientations[face];
+    face = (face + 1 + Math.floor(Math.random() * 5)) % 6;
+    const [nextX, nextY] = orientations[face];
+    die.getAnimations().forEach(animation => animation.cancel());
+    die.style.transform = pose(nextX, nextY);
     if (!reducedMotion.matches) {
+      const endX = nextX + 360;
+      const endY = nextY + 360;
       die.animate([
-        { transform: 'rotate(-10deg)' },
-        { transform: 'translateY(-3px) rotate(150deg)', offset: .45 },
-        { transform: 'rotate(350deg)' }
-      ], { duration: 340, easing: 'ease-out' });
+        { transform: pose(x, y) },
+        { transform: pose((x + endX) / 2, (y + endY) / 2, -7), offset: .4 },
+        { transform: pose(endX + 8, endY - 4), offset: .82 },
+        { transform: pose(endX, endY) }
+      ], { duration: 540, easing: 'ease-out' });
     }
   }
 
@@ -68,10 +91,6 @@
     const image = new Image();
     image.alt = item.alt;
     image.src = item.src;
-    if (item.zoom) {
-      image.style.transformOrigin = item.origin;
-      image.style.transform = 'scale(' + item.zoom + ')';
-    }
     await image.decode();
     return image;
   }
@@ -91,6 +110,11 @@
       if (media instanceof HTMLVideoElement) media.pause();
       media.replaceWith(replacement);
       media = replacement;
+      const ratio = media instanceof HTMLVideoElement
+        ? media.videoWidth / media.videoHeight
+        : media.naturalWidth / media.naturalHeight;
+      frame.style.setProperty('--ratio', next.ratio || ratio);
+      frame.classList.toggle('print', !!next.print);
       current = next;
       caption.textContent = next.title;
       if (next.href) caption.href = next.href;
@@ -108,18 +132,17 @@
     lens.hidden = true;
   }
 
-  // Measure the painted pixels, excluding any margins from object-fit: contain.
-  // The image rectangle includes the scale and origin of a detail view.
+  // Account for a centered crop (such as a thumbnail's black side bars).
   function magnify(event) {
     if (event.pointerType === 'touch' || !(media instanceof HTMLImageElement) || !media.naturalWidth) return hideLens();
-    const box = media.getBoundingClientRect();
     const bounds = frame.getBoundingClientRect();
-    const scale = Math.min(box.width / media.naturalWidth, box.height / media.naturalHeight);
+    const scale = Math.max(bounds.width / media.naturalWidth, bounds.height / media.naturalHeight);
     const width = media.naturalWidth * scale;
     const height = media.naturalHeight * scale;
-    const x = event.clientX - box.left - (box.width - width) / 2;
-    const y = event.clientY - box.top - (box.height - height) / 2;
-    if (x < 0 || y < 0 || x > width || y > height) return hideLens();
+    const px = event.clientX - bounds.left;
+    const py = event.clientY - bounds.top;
+    const x = px + (width - bounds.width) / 2;
+    const y = py + (height - bounds.height) / 2;
 
     if (lens.hidden) {
       lens.style.backgroundImage = `url("${media.currentSrc}")`;
@@ -127,8 +150,6 @@
     }
     const zoom = 2.25;
     const radius = lens.offsetWidth / 2;
-    const px = event.clientX - bounds.left;
-    const py = event.clientY - bounds.top;
     const left = Math.max(0, Math.min(px - radius, bounds.width - 2 * radius));
     const top = Math.max(0, Math.min(py - radius, bounds.height - 2 * radius));
     lens.style.transform = `translate(${left}px, ${top}px)`;
@@ -136,7 +157,7 @@
     lens.style.backgroundPosition = `${px - left - x * zoom}px ${py - top - y * zoom}px`;
   }
 
-  showFace();
+  die.style.transform = pose(...orientations[face]);
   button.hidden = false;
   button.addEventListener('click', shuffle);
   frame.addEventListener('pointermove', magnify);

@@ -6,6 +6,14 @@ Original public-domain reproduction: https://commons.wikimedia.org/wiki/File:Fra
 
 `argutinsky-original.jpg` preserves the source. The halftone image is a colored adaptation for this website.
 
+## Home gallery
+
+The die cycles through the opening Roubaud and the entries in [artwork.js](../scripts/artwork.js). The following images are stored as supplied. The site adds the dot pattern with CSS and shows the original pixels under the magnifier.
+
+- [Anna Boberg, *Northern Lights. Study from North Norway*](https://commons.wikimedia.org/wiki/File:Northern_Lights,_by_Anna_Boberg.jpg). Nationalmuseum, Stockholm, NM 4258. [960 px reproduction](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Northern_Lights%2C_by_Anna_Boberg.jpg/960px-Northern_Lights%2C_by_Anna_Boberg.jpg).
+- [Hilma af Klint, *Tree of Knowledge, No. 1*, 1913](https://www.guggenheim.org/audio/track/tree-of-knowledge-no-1-1913-by-hilma-af-klint). [Guggenheim audio guide image](https://www.guggenheim.org/wp-content/uploads/2018/10/art-hilma-af-klint-tree-of-knowledge-no-1-kunskapens-trad-w-series-133.jpg).
+- [*Never See Me Again (extended orchestral intro)*](https://www.youtube.com/watch?v=yauFhOqoXRc), uploaded by Dani The Greatest. The page shows the square photograph within the [YouTube thumbnail](https://i.ytimg.com/vi/yauFhOqoXRc/sddefault.jpg). The title links to the video on YouTube.
+
 ## Bookshelf
 
 Book covers are served locally from `books/`, sourced from book listings and cover services. Cover artwork belongs to its respective rights holders.

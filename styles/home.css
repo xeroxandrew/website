@@ -1,5 +1,7 @@
 .home-name { display: flex; align-items: center; }
 .shuffle {
+  position: relative;
+  perspective: 100px;
   width: 44px;
   height: 44px;
   margin: -4px 0 -4px 2px;
@@ -7,25 +9,89 @@
   border: 0;
   background: transparent;
 }
-.shuffle svg { display: block; margin: auto; transform: rotate(-10deg); }
-.shuffle:hover { color: #656565; }
 .shuffle:focus-visible { outline-offset: -3px; }
+.shuffle::before {
+  content: "";
+  position: absolute;
+  inset: auto 7px 5px;
+  height: 5px;
+  background: radial-gradient(ellipse, #0003, transparent 70%);
+}
+.die {
+  display: block;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  transform-style: preserve-3d;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  border: 1px solid #333;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #fff, #ececec);
+}
+.five  { transform: translateZ(10px); }
+.three { transform: rotateY(90deg) translateZ(10px); background: #c6c6c6; }
+.two   { transform: rotateY(180deg) translateZ(10px); }
+.four  { transform: rotateY(-90deg) translateZ(10px); background: #ddd; }
+.one   { transform: rotateX(90deg) translateZ(10px); background: #fff; }
+.six   { transform: rotateX(-90deg) translateZ(10px); background: #d5d5d5; }
+.face::before {
+  content: "";
+  width: 3.4px;
+  height: 3.4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.two::before, .four::before, .six::before { background: transparent; }
+.two::before, .three::before { box-shadow: -4.5px -4.5px, 4.5px 4.5px; }
+.four::before, .five::before { box-shadow: -4.5px -4.5px, 4.5px 4.5px, -4.5px 4.5px, 4.5px -4.5px; }
+.six::before { box-shadow: -4.5px -5px, -4.5px 0, -4.5px 5px, 4.5px -5px, 4.5px 0, 4.5px 5px; }
 
 .hero-artwork { margin: 0; }
 .artwork-frame {
-  position: relative;
+  display: grid;
+  place-items: center;
   aspect-ratio: 1556 / 1011;
   overflow: hidden;
-  container-type: inline-size;
+  container-type: size;
+}
+.artwork-surface {
+  position: relative;
+  isolation: isolate;
+  --ratio: calc(1556 / 1011);
+  width: min(100%, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
 }
 .artwork-frame img, .artwork-frame video {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+}
+/* A fine two-color dot screen sits over the original reproduction. */
+.print img { filter: saturate(1.12) contrast(1.07); }
+.print::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  transform: rotate(24deg);
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #172852 0.5px, transparent 1.2px) 0 0 / 3px 3px,
+    radial-gradient(circle, #ffe8a2 0.55px, transparent 1.2px) 1.5px 1.5px / 3px 3px;
+  mix-blend-mode: overlay;
+  opacity: .36;
 }
 .magnifier {
   position: absolute;
+  z-index: 1;
   top: 0;
   left: 0;
   width: clamp(88px, 21cqw, 124px);
