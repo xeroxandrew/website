@@ -3,14 +3,14 @@
   const die = button.querySelector('.die');
   const frame = document.querySelector('.artwork-surface');
   const lens = frame.querySelector('.magnifier');
-  const caption = document.querySelector('#artwork figcaption a');
-  const credit = document.querySelector('#artwork figcaption span');
+  const caption = document.querySelector('.artwork-title');
+  const credit = document.querySelector('.artwork-credit');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let media = frame.querySelector('img');
 
   const opening = {
     src: media.src, alt: media.alt, title: caption.textContent,
-    href: caption.href, credit: credit.textContent
+    credit: credit.textContent
   };
 
   // For a playable video, set type to 'video' and optionally provide a poster.
@@ -20,7 +20,6 @@
       src: 'assets/northern-lights.jpg',
       title: 'Northern Lights',
       credit: 'Anna Boberg',
-      href: 'https://commons.wikimedia.org/wiki/File:Northern_Lights,_by_Anna_Boberg.jpg',
       alt: 'Blue and green curtains of northern lights above a snowy peak on the Norwegian coast.',
       print: true
     },
@@ -28,7 +27,6 @@
       src: 'assets/tree-of-knowledge.jpg',
       title: 'Tree of Knowledge, No. 1',
       credit: 'Hilma af Klint, 1913',
-      href: 'https://www.guggenheim.org/audio/track/tree-of-knowledge-no-1-1913-by-hilma-af-klint',
       alt: 'A symmetrical tree with looping branches, paired birds and a red and blue heart at its roots.',
       print: true
     },
@@ -36,7 +34,7 @@
       src: 'assets/never-see-me-again.jpg',
       title: 'Never See Me Again',
       credit: 'Kanye West',
-      href: 'https://www.youtube.com/watch?v=yauFhOqoXRc',
+      videoUrl: 'https://www.youtube.com/watch?v=yauFhOqoXRc',
       alt: 'Two children playing on a grassy hillside below a house in a warm-toned photograph.',
       ratio: 1, // The square photograph has black bars on either side in the thumbnail.
       print: true
@@ -45,7 +43,7 @@
       src: 'assets/fireworks.png',
       title: 'Fireworks',
       credit: 'Animal Collective',
-      href: 'https://www.youtube.com/watch?v=ztvr09J7KK4',
+      videoUrl: 'https://www.youtube.com/watch?v=ztvr09J7KK4',
       alt: 'Close-up of crushed strawberries and green leaves in dark syrup on a patterned plate.',
       print: true
     },
@@ -54,7 +52,7 @@
       title: '我只在乎你',
       lang: 'zh-Hant',
       credit: 'Teresa Teng',
-      href: 'https://www.youtube.com/watch?v=Wp4-MyCPmas',
+      videoUrl: 'https://www.youtube.com/watch?v=Wp4-MyCPmas',
       alt: 'Teresa Teng holding pink and yellow peacock feathers over half her face against a pink background.',
       print: true
     },
@@ -63,7 +61,7 @@
       title: '夕陽之歌',
       lang: 'zh-Hant',
       credit: 'Anita Mui',
-      href: 'https://www.youtube.com/watch?v=BREipVINTYk',
+      videoUrl: 'https://www.youtube.com/watch?v=BREipVINTYk',
       alt: 'Anita Mui in a white gown with red detailing, framed in gold against a deep blue album cover.',
       print: true
     }
@@ -145,9 +143,14 @@
       frame.classList.toggle('print', !!next.print);
       current = next;
       caption.lang = next.lang || document.documentElement.lang;
-      caption.textContent = next.title;
-      if (next.href) caption.href = next.href;
-      else caption.removeAttribute('href');
+      if (next.videoUrl) {
+        const link = document.createElement('a');
+        link.href = next.videoUrl;
+        link.textContent = next.title;
+        caption.replaceChildren(link);
+      } else {
+        caption.textContent = next.title;
+      }
       credit.textContent = next.credit;
     } catch (error) {
       // Leave the current artwork and attribution intact on a failed load.

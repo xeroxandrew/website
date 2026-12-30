@@ -106,9 +106,9 @@
   font-size: .875rem;
   line-height: 1.4;
 }
-.hero-artwork figcaption span { text-align: right; }
-.hero-artwork a { justify-self: start; text-decoration: none; }
-.hero-artwork a:hover { text-decoration: underline; }
+.artwork-credit { text-align: right; }
+.artwork-title a { text-decoration: none; }
+.artwork-title a:hover { text-decoration: underline; }
 @media (max-width: 27rem) {
   .hero-artwork figcaption { min-height: 2lh; }
 }
