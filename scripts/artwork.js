@@ -18,7 +18,7 @@
     opening,
     {
       src: 'assets/northern-lights.jpg',
-      title: 'Northern Lights. Study from North Norway',
+      title: 'Northern Lights',
       credit: 'Anna Boberg',
       href: 'https://commons.wikimedia.org/wiki/File:Northern_Lights,_by_Anna_Boberg.jpg',
       alt: 'Blue and green curtains of northern lights above a snowy peak on the Norwegian coast.',
