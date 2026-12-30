@@ -15,6 +15,7 @@ The die cycles through the opening Roubaud and the entries in [artwork.js](../sc
 - [Kanye West, *Never See Me Again*](https://www.youtube.com/watch?v=yauFhOqoXRc). The page shows the square photograph within the [YouTube thumbnail](https://i.ytimg.com/vi/yauFhOqoXRc/sddefault.jpg). The title links to the video uploaded by Dani The Greatest.
 - [Animal Collective, *Fireworks*](https://www.youtube.com/watch?v=ztvr09J7KK4). The supplied square image is stored as `fireworks.png`.
 - [Teresa Teng, *我只在乎你*](https://www.youtube.com/watch?v=Wp4-MyCPmas). The [1500 × 1500 cover](https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/ad/93/ddad93c0-510b-b5a6-d992-3260dcab188c/21UMGIM62602.rgb.jpg/1600x1600bb.jpg) from [Apple Music](https://music.apple.com/us/album/1821474888) uses the portrait and lettering from the [reference cover](https://en.wikipedia.org/wiki/File:I_Only_Care_About_You_album_cover.jpg) without the lower-left label logo.
+- [Anita Mui, *夕陽之歌*](https://www.youtube.com/watch?v=BREipVINTYk). The supplied 300 × 300 cover is stored as `anita-mui.png`.
 
 ## Bookshelf
 

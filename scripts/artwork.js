@@ -57,6 +57,15 @@
       href: 'https://www.youtube.com/watch?v=Wp4-MyCPmas',
       alt: 'Teresa Teng holding pink and yellow peacock feathers over half her face against a pink background.',
       print: true
+    },
+    {
+      src: 'assets/anita-mui.png',
+      title: '夕陽之歌',
+      lang: 'zh-Hant',
+      credit: 'Anita Mui',
+      href: 'https://www.youtube.com/watch?v=BREipVINTYk',
+      alt: 'Anita Mui in a white gown with red detailing, framed in gold against a deep blue album cover.',
+      print: true
     }
   ];
   let current = opening;
