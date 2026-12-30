@@ -6,7 +6,9 @@
   <meta name="description" content="Andrew Chen's personal website.">
   <title>Andrew Chen</title>
   <link rel="stylesheet" href="styles/main.css?v=2">
-  <link rel="stylesheet" href="styles/home.css?v=2">
+  <link rel="stylesheet" href="styles/home.css?v=3">
+  <link rel="stylesheet" href="styles/entries.css">
+  <script src="scripts/panels.js" defer></script>
 </head>
 <body>
   <header class="page-column site-header">
@@ -25,8 +27,8 @@
       </figcaption>
     </figure>
 
-    <section id="about" class="about-list" aria-label="About Andrew Chen">
-      <div class="about-entry">
+    <section id="about" class="entry-list" aria-label="About Andrew Chen">
+      <div class="entry">
         <button class="preview" type="button" popovertarget="axioms">
           <span>Personal axioms</span>
           <span class="excerpt">Success &gt; failure &gt; mediocrity.</span>
@@ -41,7 +43,7 @@
         </section>
       </div>
 
-      <div class="about-entry">
+      <div class="entry">
         <button class="preview" type="button" popovertarget="building">
           <span>Currently building</span>
           <span class="excerpt">Pulse</span>
@@ -54,7 +56,7 @@
         </section>
       </div>
 
-      <div class="about-entry">
+      <div class="entry">
         <button class="preview" type="button" popovertarget="reading">
           <span>Learning &amp; reading</span>
           <span class="excerpt"><i>The Brothers Karamazov</i></span>
@@ -66,6 +68,20 @@
           <p><a href="bookshelf.html">Browse my bookshelf</a></p>
         </section>
       </div>
+
+      <div class="entry">
+        <button class="preview" type="button" popovertarget="blank-1" aria-label="Open blank entry 1"></button>
+        <section class="panel" id="blank-1" popover role="dialog" aria-label="Blank entry 1">
+          <button class="close" type="button" popovertarget="blank-1" popovertargetaction="hide" aria-label="Close blank entry 1" autofocus>×</button>
+        </section>
+      </div>
+
+      <div class="entry">
+        <button class="preview" type="button" popovertarget="blank-2" aria-label="Open blank entry 2"></button>
+        <section class="panel" id="blank-2" popover role="dialog" aria-label="Blank entry 2">
+          <button class="close" type="button" popovertarget="blank-2" popovertargetaction="hide" aria-label="Close blank entry 2" autofocus>×</button>
+        </section>
+      </div>
     </section>
   </main>
   <footer class="page-column contact" aria-label="Contact and links">
@@ -74,15 +90,5 @@
       <a href="https://substack.com/@braviary">Substack</a>, and
       <a href="https://www.goodreads.com/user/show/167103746-andrew">Goodreads</a>.</p>
   </footer>
-  <script>
-    // Keep keyboard focus visible when Tab moves beyond the open panel.
-    if ('hidePopover' in HTMLElement.prototype) {
-      document.addEventListener('focusin', (event) => {
-        if (!event.target.matches(':focus-visible')) return;
-        const panel = document.querySelector('.panel:popover-open');
-        if (panel && !panel.contains(event.target)) panel.hidePopover();
-      });
-    }
-  </script>
 </body>
 </html>

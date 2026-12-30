@@ -78,11 +78,35 @@
 
 .shelf-book.is-selected .book-cover { opacity: 1; }
 .shelf-book.is-selected .book-spine { opacity: 0; }
-.shelf-caption { margin-top: 12px; }
-.shelf-caption h2 { margin-bottom: 3px; font-size: 20px; }
-.shelf-caption p { margin-bottom: 14px; color: #666; font-size: 14px; }
-.shelf-caption .book-comments { color: #222; font-size: 16px; white-space: pre-wrap; }
+.shelf-caption { margin-top: 1.75rem; }
+.book-preview { padding-right: 14px; }
+#selected-title { padding-right: 28px; }
+.book-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+#notes-title { margin-bottom: 4px; }
+.book-comments { white-space: pre-wrap; overflow-wrap: anywhere; }
 .book-comments:empty { display: none; }
+.draft { max-width: var(--column); }
+.draft textarea {
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  padding: 1rem 0;
+  resize: vertical;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-block: 1px solid #ddd;
+  border-radius: 0;
+}
+.draft textarea:focus { outline: none; border-color: #222; }
+.draft textarea::placeholder { color: #666; }
+#draft-status { margin-top: .5rem; }
 
 @media (max-width: 21rem) {
   .shelf-viewport { margin-inline: -8px; }

@@ -6,8 +6,10 @@
   <meta name="description" content="An interactive bookshelf of Andrew Chen's books.">
   <title>Bookshelf | Andrew Chen</title>
   <link rel="stylesheet" href="styles/main.css?v=2">
-  <link rel="stylesheet" href="styles/bookshelf.css?v=2">
-  <script src="scripts/shelf.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles/entries.css">
+  <link rel="stylesheet" href="styles/bookshelf.css?v=3">
+  <script src="scripts/panels.js" defer></script>
+  <script src="scripts/shelf.js?v=3" defer></script>
 </head>
 <body>
   <header class="page-column site-header">
@@ -43,21 +45,37 @@
         </button>
       </div>
     </div>
-    <div class="shelf-caption" aria-live="polite" aria-atomic="true">
-      <h2 id="selected-title">Siddhartha</h2>
-      <p id="selected-author">Hermann Hesse</p>
-      <p id="selected-comments" class="book-comments"></p>
+    <div class="entry-list shelf-caption">
+      <div class="entry">
+        <button class="preview book-preview" type="button" popovertarget="book-notes" aria-live="polite" aria-atomic="true">
+          <span id="selected-title">Siddhartha</span>
+          <span class="excerpt book-meta">
+            <span id="selected-author">Hermann Hesse</span>
+            <span><span class="visually-hidden">Date read </span><span id="selected-date">XX/XX/XXXX</span></span>
+          </span>
+        </button>
+        <section class="panel" id="book-notes" popover role="dialog" aria-labelledby="notes-title">
+          <button class="close" type="button" popovertarget="book-notes" popovertargetaction="hide" aria-label="Close book notes" autofocus>×</button>
+          <h2 id="notes-title">Siddhartha</h2>
+          <p class="excerpt book-meta"><span id="notes-author">Hermann Hesse</span><span id="notes-date">XX/XX/XXXX</span></p>
+          <p id="selected-comments" class="book-comments"></p>
+          <div class="draft" hidden>
+            <textarea id="book-draft" rows="10" aria-label="Book thoughts" aria-describedby="draft-status" placeholder="Write your thoughts…"></textarea>
+            <p class="excerpt" id="draft-status" role="status"></p>
+          </div>
+        </section>
+      </div>
     </div>
     <noscript><p>Enable JavaScript to browse the interactive shelf.</p></noscript>
-    <!-- Add Andrew's comments below; blank entries intentionally display no text. -->
+    <!-- Public reading dates and thoughts. Browser drafts stay separate. -->
     <script type="application/json" id="book-comments">
-{
-      "siddhartha": "",
-      "hadji-murad": "",
-      "zhou-enlai": "",
-      "a-sorrow-beyond-dreams": "",
-      "walden": ""
-}
+    {
+      "siddhartha": { "dateRead": "XX/XX/XXXX", "thoughts": "" },
+      "hadji-murad": { "dateRead": "XX/XX/XXXX", "thoughts": "" },
+      "zhou-enlai": { "dateRead": "XX/XX/XXXX", "thoughts": "" },
+      "a-sorrow-beyond-dreams": { "dateRead": "XX/XX/XXXX", "thoughts": "" },
+      "walden": { "dateRead": "XX/XX/XXXX", "thoughts": "" }
+    }
     </script>
   </main>
 </body>
