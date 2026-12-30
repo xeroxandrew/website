@@ -101,7 +101,17 @@
   line-height: 1;
 }
 .close:hover { color: #666; }
-.social-links { padding: 0; list-style: none; }
+
+.contact {
+  margin-top: 3rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+.contact p { margin: 0; }
+.contact p + p { margin-top: 1rem; }
+.contact .email { display: inline-block; }
+.contact a { color: #595959; text-underline-offset: 2px; }
+.contact a:hover { color: #222; }
 
 @media (max-width: 63.99rem) {
   .panel { width: min(100%, 36rem); }

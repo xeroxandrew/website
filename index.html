@@ -6,7 +6,7 @@
   <meta name="description" content="Andrew Chen's personal website.">
   <title>Andrew Chen</title>
   <link rel="stylesheet" href="styles/main.css?v=2">
-  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="styles/home.css?v=2">
 </head>
 <body>
   <header class="page-column site-header">
@@ -66,25 +66,14 @@
           <p><a href="bookshelf.html">Browse my bookshelf</a></p>
         </section>
       </div>
-
-      <div class="about-entry">
-        <button class="preview" type="button" popovertarget="elsewhere">
-          <span>Elsewhere</span>
-          <span class="excerpt">GitHub, Substack, Goodreads</span>
-        </button>
-        <section class="panel" id="elsewhere" popover role="dialog" aria-labelledby="elsewhere-title">
-          <button class="close" type="button" popovertarget="elsewhere" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
-          <h2 id="elsewhere-title">Elsewhere</h2>
-          <p>If I can be of help, please reach out.</p>
-          <ul class="social-links">
-            <li><a href="https://github.com/xeroxandrew">GitHub</a></li>
-            <li><a href="https://substack.com/@braviary">Substack</a></li>
-            <li><a href="https://www.goodreads.com/user/show/167103746-andrew">Goodreads</a></li>
-          </ul>
-        </section>
-      </div>
     </section>
   </main>
+  <footer class="page-column contact" aria-label="Contact and links">
+    <p>If I can be of help, please reach out at <span class="email">andrew [at] pulseio [dot] co</span>.</p>
+    <p>Find me on <a href="https://github.com/xeroxandrew">GitHub</a>,
+      <a href="https://substack.com/@braviary">Substack</a>, and
+      <a href="https://www.goodreads.com/user/show/167103746-andrew">Goodreads</a>.</p>
+  </footer>
   <script>
     // Keep keyboard focus visible when Tab moves beyond the open panel.
     if ('hidePopover' in HTMLElement.prototype) {
